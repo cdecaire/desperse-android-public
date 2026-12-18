@@ -394,6 +394,8 @@ private fun StickyFooterCta(
     onDownloadClick: () -> Unit = {}
 ) {
     val isEdition = post.type == "edition"
+    val platformConfig = app.desperse.ui.components.LocalPlatformConfig.current
+    val canAct = if (isEdition) platformConfig.canBuyEdition else platformConfig.canCollect
 
     val mintPhase = remember(post.mintWindowStart, post.mintWindowEnd) {
         MintWindowUtils.getMintWindowPhase(post.mintWindowStart, post.mintWindowEnd)
@@ -447,6 +449,7 @@ private fun StickyFooterCta(
             val buttonText = when {
                 isDownloadMode -> "Download"
                 isCollected -> "Collected"
+                !canAct -> "Unavailable"
                 isFailed -> "Try Again"
                 isSoldOut -> "Sold Out"
                 isMintScheduled -> "Not Yet Available"
@@ -455,7 +458,7 @@ private fun StickyFooterCta(
                 }
                 else -> "Collect"
             }
-            val isEnabled = isDownloadMode || (!isCollected && !isSoldOut && !isLoading && !isMintScheduled)
+            val isEnabled = isDownloadMode || (canAct && !isCollected && !isSoldOut && !isLoading && !isMintScheduled)
             val containerColor = MaterialTheme.colorScheme.onSurface
             val contentColor = MaterialTheme.colorScheme.surface
 

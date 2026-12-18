@@ -605,9 +605,11 @@ private fun PostCardActions(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Right side: Collect/Buy button (only for collectibles and editions)
+        // Right side: Collect/Buy button (only for collectibles and editions).
+        // Hidden while the platform is closing or the relevant feature flag is off.
+        val platformConfig = LocalPlatformConfig.current
         when (post.type) {
-            "collectible" -> {
+            "collectible" -> if (platformConfig.canCollect || post.isCollected) {
                 CollectButton(
                     collectCount = post.collectCount,
                     isCollected = post.isCollected,
@@ -615,7 +617,7 @@ private fun PostCardActions(
                     onClick = onCollectClick
                 )
             }
-            "edition" -> {
+            "edition" -> if (platformConfig.canBuyEdition || post.isCollected) {
                 BuyButton(
                     price = post.price,
                     currency = post.currency,

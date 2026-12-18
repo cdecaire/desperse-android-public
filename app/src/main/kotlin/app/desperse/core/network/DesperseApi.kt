@@ -26,6 +26,10 @@ interface DesperseApi {
     @GET("api/v1/version")
     suspend fun version(): Response<ApiEnvelope<VersionResult>>
 
+    // === Remote config (feature flags + platform closing notice) ===
+    @GET("api/v1/config")
+    suspend fun getConfig(): Response<ConfigEnvelope>
+
     // === Auth (Tier 1) ===
     @POST("api/v1/auth/init")
     suspend fun initAuth(

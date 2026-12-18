@@ -56,8 +56,14 @@ class FeedViewModel @Inject constructor(
     private val notificationCountManager: NotificationCountManager,
     private val toastManager: ToastManager,
     private val userRepository: UserRepository,
-    private val transactionWalletManager: TransactionWalletManager
+    private val transactionWalletManager: TransactionWalletManager,
+    private val remoteConfigRepository: app.desperse.data.repository.RemoteConfigRepository
 ) : ViewModel() {
+
+    /** Platform-closing notice state for the feed banner. */
+    val platformConfig = remoteConfigRepository.config
+    val closingBannerDismissed = remoteConfigRepository.closingBannerDismissed
+    fun dismissClosingBanner() = remoteConfigRepository.dismissClosingBanner()
 
     companion object {
         /** How long before data is considered stale (30 seconds, matching web app) */
