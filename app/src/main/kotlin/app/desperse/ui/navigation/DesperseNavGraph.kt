@@ -1081,13 +1081,16 @@ private fun DesperseBottomNav(
                 )
             }
 
-            // Create action — never selected, always an action
-            BottomNavItem(
-                icon = FaIcons.Plus,
-                label = "Create",
-                isSelected = false,
-                onClick = onCreateClick
-            )
+            // Create action — never selected, always an action.
+            // Hidden while the platform is closing / post creation is disabled.
+            if (app.desperse.ui.components.LocalPlatformConfig.current.canCreatePost) {
+                BottomNavItem(
+                    icon = FaIcons.Plus,
+                    label = "Create",
+                    isSelected = false,
+                    onClick = onCreateClick
+                )
+            }
 
             // Messages, Profile
             bottomNavScreens.drop(2).forEach { screen ->

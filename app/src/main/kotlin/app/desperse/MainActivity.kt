@@ -45,6 +45,9 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var mwaManager: MwaManager
 
+    @Inject
+    lateinit var remoteConfigRepository: app.desperse.data.repository.RemoteConfigRepository
+
     /** Activity-scoped ViewModel - survives recomposition and prevents duplicate instances */
     private val authGateViewModel: AuthGateViewModel by viewModels()
 
@@ -118,7 +121,10 @@ class MainActivity : AppCompatActivity() {
                 ThemeMode.DARK -> true
             }
 
+            val platformConfig by remoteConfigRepository.config.collectAsState()
+
             DesperseTheme(darkTheme = isDarkTheme) {
+              app.desperse.ui.components.ProvidePlatformConfig(platformConfig) {
                 val navController = rememberNavController()
 
                 // Handle deep links — re-triggers on new intents and when auth/bootstrap finish.
@@ -136,9 +142,16 @@ class MainActivity : AppCompatActivity() {
                     walletCallbacks = _walletCallbacks.asSharedFlow(),
                     authGateViewModel = authGateViewModel
                 )
+              }
             }
         }
         Trace.endSection() // MainActivity.setContent
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Feature flags + platform-closing notice; failures are ignored (defaults = all enabled)
+        remoteConfigRepository.refresh()
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -95,6 +95,8 @@ fun FeedScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val collectStates by viewModel.collectStates.collectAsState()
+    val platformConfig by viewModel.platformConfig.collectAsState()
+    val closingBannerDismissed by viewModel.closingBannerDismissed.collectAsState()
     val purchaseStates by viewModel.purchaseStates.collectAsState()
     val selectedTab by viewModel.selectedTab.collectAsState()
     val notificationCounters by viewModel.notificationCounters.collectAsState()
@@ -378,6 +380,14 @@ fun FeedScreen(
                                 bottom = innerPadding.calculateBottomPadding() + DesperseSizes.bottomNavHeight + DesperseSpacing.lg
                             )
                         ) {
+                        if (platformConfig.isClosing && !closingBannerDismissed) {
+                            item(key = "closing-banner", contentType = "closing-banner") {
+                                app.desperse.ui.components.ClosingBanner(
+                                    closing = platformConfig.closing,
+                                    onDismiss = { viewModel.dismissClosingBanner() }
+                                )
+                            }
+                        }
                         items(
                             items = uiState.posts,
                             key = { it.id },

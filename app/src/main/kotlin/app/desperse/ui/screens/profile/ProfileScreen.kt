@@ -242,7 +242,7 @@ fun ProfileScreen(
                                 onSocialLinkClick = { url ->
                                     context.openInAppBrowser(url)
                                 },
-                                onMessageClick = if (!uiState.isOwnProfile && onMessageClick != null) {
+                                onMessageClick = if (!uiState.isOwnProfile && onMessageClick != null && app.desperse.ui.components.LocalPlatformConfig.current.canMessage) {
                                     {
                                         if (!isDmChecking) {
                                             isDmChecking = true
@@ -261,7 +261,7 @@ fun ProfileScreen(
                                         }
                                     }
                                 } else null,
-                                onTipClick = if (!uiState.isOwnProfile) {
+                                onTipClick = if (!uiState.isOwnProfile && app.desperse.ui.components.LocalPlatformConfig.current.canTip) {
                                     { viewModel.showTipSheet() }
                                 } else null
                             )

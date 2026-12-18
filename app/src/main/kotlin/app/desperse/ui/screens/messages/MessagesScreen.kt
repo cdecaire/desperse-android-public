@@ -150,7 +150,7 @@ fun MessagesScreen(
                     )
                 },
                 actions = {
-                    IconButton(onClick = { showNewMessageSheet = true }) {
+                    if (app.desperse.ui.components.LocalPlatformConfig.current.canMessage) IconButton(onClick = { showNewMessageSheet = true }) {
                         FaIcon(
                             FaIcons.MessagePlus,
                             tint = MaterialTheme.colorScheme.onSurface,
